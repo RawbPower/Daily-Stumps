@@ -209,6 +209,24 @@ function getEmptySections()
     return sections;
 }
 
+function hasSufficientExits(currentWord, wordSizes)
+{
+    const requiredExits = wordSizes.length - 1 - currentWord;
+
+    var avaiableExits = 0;
+
+    const startingIndex = (routeGrid.length()-1)/2
+    for (let dir = 0; dir <= 8; dir++)
+    {
+        if (isValidDirection(startingIndex, dir))
+        {
+            avaiableExits++;
+        }
+    }
+
+    return avaiableExits >= requiredExits;
+}
+
 function hasSufficientEmptySections(currentWord, currentRouteIndex, numRemainingLetters, wordSizes)
 {
     // If this is the last word then there "should" be sufficient sections
@@ -226,7 +244,7 @@ function hasSufficientEmptySections(currentWord, currentRouteIndex, numRemaining
 
     // Find the largest neighbouring section to the current point
     let largestNeighbouringSection = -1;
-    for (let dir = 0; dir < 8; dir++)
+    for (let dir = 0; dir <= 8; dir++)
     {
         if (isValidDirection(currentRouteIndex, dir))
         {
@@ -316,6 +334,7 @@ function generateDailyPuzzle()
                 if (countDeadEndNeighbours(currentIndex) > 0 && !isDeadEnd(neighbourIndex))
                 {
                     direction = (direction + 1) % 8;
+                    failedDirections++;
                     continue;
                 }
 
@@ -327,6 +346,7 @@ function generateDailyPuzzle()
                 {
                     routeGrid.set(-1, neighbourIndex);
                     direction = (direction + 1) % 8;
+                    failedDirections++;
                     continue;
                 }
 
@@ -335,6 +355,15 @@ function generateDailyPuzzle()
                 {
                     routeGrid.set(-1, neighbourIndex);
                     direction = (direction + 1) % 8;
+                    failedDirections++;
+                    continue;
+                }
+
+                if (!hasSufficientExits(i, wordSizes))
+                {
+                    routeGrid.set(-1, neighbourIndex);
+                    direction = (direction + 1) % 8;
+                    failedDirections++;
                     continue;
                 }
 
@@ -354,6 +383,7 @@ function generateDailyPuzzle()
             if (failedDirections == 8)
             {
                 console.log("Route Failed");
+                return false;
             }
         }
         currentIndex = startingIndex;
@@ -398,13 +428,25 @@ function generateDailyPuzzle()
     }
 
     routeGrid.log();
+    return true;
 }
 
 function startGame(dailySeedPrefix)
 {
     const dailySeed = dailySeedPrefix + "_RouteWords";
     random.initSeed(dailySeed);
-    generateDailyPuzzle();
+    const maxPuzzleFails = 100;
+    var puzzleFails = 0;
+    while (puzzleFails < maxPuzzleFails && !generateDailyPuzzle())
+    {
+        puzzleFails++;
+    }
+
+    if (puzzleFails >=  maxPuzzleFails)
+    {
+        console.log("Big Fail");
+    }
+
     console.log("Done");
 
     return {

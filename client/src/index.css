@@ -142,7 +142,7 @@ main {
   align-items: center;
 }
 
-.game-page {
+.main-page {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -151,11 +151,26 @@ main {
   margin-top: 10px;
   margin-bottom: 100px;
   margin-inline: 140px;
+  height: 720px;
+}
+
+.game-page {
+  gap: 80px;
+  margin-top: 10px;
+  margin-bottom: 100px;
+  margin-inline: 140px;
+  height: 720px;
 }
 
 button {
   font-family: Inter, sans-serif;
   cursor: pointer;
+}
+
+div.info-bar
+{
+  display: flex;
+  margin-bottom: 5px;
 }
 
 div.assist-icons
@@ -164,7 +179,14 @@ div.assist-icons
   justify-content: right;
   align-items: center;
   width: 100%;
-  margin-bottom: 15px;
+}
+
+div.timer
+{
+  justify-content: left;
+  align-items: center;
+  width: 100%;
+  margin-left: 10px;
 }
 
 button.assist-button

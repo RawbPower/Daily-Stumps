@@ -22,7 +22,17 @@ export default function App() {
         <>
             <Header />
             <main>
-            { dailyPuzzleData &&
+            { /*dailyPuzzleData &&
+                <div className="main-page">
+                    <RouteWords puzzleData={dailyPuzzleData.RouteWords} />
+                    <SummingCircle puzzleData={dailyPuzzleData.SummingCircle} />
+                    <Sumominoes puzzleData={dailyPuzzleData.Sumominoes} />
+                    <Tonari puzzleData={dailyPuzzleData.Tonari} />
+                    <Sequence puzzleData={dailyPuzzleData.Sequence} />
+                    <Crossings puzzleData={dailyPuzzleData.Crossings} />
+                </div>*/
+
+                dailyPuzzleData &&
                 <div className="game-page">
                     <RouteWords puzzleData={dailyPuzzleData.RouteWords} />
                 </div>

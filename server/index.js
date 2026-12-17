@@ -129,13 +129,20 @@ DailyPuzzleData.Tonari = {
 }
 
 //const dailySeed = "07052025";
-const dailySeed = "11012026";
-DailyPuzzleData.SummingCircle = summingCircle.startGame(dailySeed);
-DailyPuzzleData.Sumominoes = sumominoes.startGame(dailySeed);
-DailyPuzzleData.Tonari = tonari.startGame(dailySeed);
+
+const date = new Date();
+const dd = String(date.getDate());
+const mm = date.getMonth() < 10 ? "0" + String(date.getMonth()+1) : String(date.getMonth()+1);
+const yyyy = String(date.getFullYear());
+
+//const dailySeed = "21012026";
+const dailySeed = dd + mm + yyyy;
+//DailyPuzzleData.SummingCircle = summingCircle.startGame(dailySeed);
+//DailyPuzzleData.Sumominoes = sumominoes.startGame(dailySeed);
+//DailyPuzzleData.Tonari = tonari.startGame(dailySeed);
 DailyPuzzleData.RouteWords = routeWords.startGame(dailySeed);
-DailyPuzzleData.Sequence = sequence.startGame(dailySeed);
-DailyPuzzleData.Crossings = crossings.startGame(dailySeed);
+//DailyPuzzleData.Sequence = sequence.startGame(dailySeed);
+//DailyPuzzleData.Crossings = crossings.startGame(dailySeed);
 
 app.get("/api", (req, res) => {
     res.json({ puzzleData: DailyPuzzleData });

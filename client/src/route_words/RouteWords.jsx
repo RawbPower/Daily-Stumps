@@ -1,6 +1,7 @@
 import React from "react"
 import clsx from 'clsx'
 import AssistButtons from "../common/AssistButtons"
+import Timer from "../common/Timer"
 
 export default function RouteWords(props)
 {
@@ -339,7 +340,10 @@ export default function RouteWords(props)
     return (
         <div>
             <h1 className="title">Route Words</h1>
-            <AssistButtons handleReset={reset} />
+            <div className="info-bar">
+                <Timer/>
+                <AssistButtons handleReset={reset} />
+            </div>
             <div className="grid-and-guesses">
                 <div ref={gridRef} className="letter-grid">
                     {wordGridComponents}
